@@ -128,7 +128,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                color: AppColors.black,
                                fontSize: 20,
                                ),)),
-                             IconButton(onPressed: (){
+                             IconButton(onPressed: ()async{
+                              await DataBaseHelper.instance.deleteTask(snapShot.data![index].id!);
+                              setState(() {
+                                
+                              });
+
                   
                              },
                               icon:const Icon(Icons.delete,
