@@ -18,7 +18,7 @@ class DataBaseHelper {
 
   Future<Database> initDb() async {
     String databasesPath = await getDatabasesPath();
-    String path = join(databasesPath, 'geeksforgeeks.db');
+    String path = join(databasesPath, 'task.db');
 
     return await openDatabase(path, version: 1, onCreate: _onCreate);
 }
@@ -43,7 +43,7 @@ class DataBaseHelper {
     return await db.query('task');
   }
 
-  Future<int> updateUser(Model model) async {
+  Future<int> updateTask(Model model) async {
     Database db = await instance.db;
     return await db.update('task',
      model.toMap(),
@@ -51,14 +51,14 @@ class DataBaseHelper {
        whereArgs: [model.id]);
   }
 
-  Future<int> deleteUser(int id) async {
+  Future<int> deleteTask(int id) async {
     Database db = await instance.db;
     return await db.delete('task',
      where: 'id = ?',
       whereArgs: [id]);
   }
 
-  Future getTask() async{
+  Future<List<Model>> getTask() async{
     Database db = await instance.db;
     List<Map<String,dynamic>> task=await db.query('task');
     List<Model> listModel =  task.map((e){

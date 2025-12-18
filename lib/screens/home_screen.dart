@@ -46,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return  Container(
               padding:const EdgeInsets.all(20),
               child: Column(
-                spacing: 10,
+               
                 children: [
                   
                   TextField(
@@ -56,6 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       labelText: "Task"
                     ),
                   ),
+                  const SizedBox(height: 10),
 
                   TextField(
                     controller: descriptionController,
@@ -65,18 +66,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
 
-                  
+                  const SizedBox(height: 10),
                   
                   ElevatedButton(onPressed: ()async {
                     await DataBaseHelper.instance.insertTask(
                       Model(
                         task: taskController.text,
                          description: descriptionController.text));
-                         Navigator.pop(context);
-                         setState(() {
-                          
-                         });
-                          
+                         
+                         setState(() { });
+                          Navigator.pop(context);
                   },
                    child: const Text("Add")),
 
@@ -94,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child:const Icon(Icons.add,
       color: AppColors.white,),),
       
-      body: FutureBuilder(
+      body: FutureBuilder<List<Model>>(
         future: DataBaseHelper.instance.getTask(),
          builder: (context,snapShot){
              if(snapShot.connectionState==ConnectionState.done){
