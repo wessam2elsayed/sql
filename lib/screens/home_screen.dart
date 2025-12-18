@@ -67,15 +67,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   
                   
-                  ElevatedButton(onPressed: () {
-                     DataBaseHelper.instance.insertTask(
+                  ElevatedButton(onPressed: ()async {
+                    await DataBaseHelper.instance.insertTask(
                       Model(
                         task: taskController.text,
                          description: descriptionController.text));
+                         Navigator.pop(context);
                          setState(() {
                           
                          });
-                          Navigator.pop(context);
+                          
                   },
                    child: const Text("Add")),
 
@@ -135,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               color: AppColors.red,))
                         ],
                         ),
-                      Text("Description : ${snapShot.data![index].desaription}")
+                      Text("Description : ${snapShot.data![index].description}")
                                 ],
                               ),
                             )
